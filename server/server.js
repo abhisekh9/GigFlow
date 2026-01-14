@@ -14,6 +14,12 @@ const io = new Server(server, {
     credentials: true
   }
 });
+app.use(
+  cors({
+    origin: process.env.CLIENT_URL,
+    credentials: true,
+  })
+);
 
 // Store user socket mappings
 const userSockets = new Map();

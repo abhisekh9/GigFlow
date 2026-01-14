@@ -1,18 +1,12 @@
-import express from "express";
-import cookieParser from "cookie-parser";
-import cors from "cors";
-import mongoose from "mongoose";
-
-import authRoutes from "../routes/auth.js";
-import gigRoutes from "../routes/gigs.js";
-import bidRoutes from "../routes/bids.js";
+const express = require('express');
+const mongoose = require('mongoose');
+const cookieParser = require('cookie-parser');
+const cors = require('cors');
+require('dotenv').config();
 
 const app = express();
 
 /* Middleware */
-app.use(express.json());
-app.use(cookieParser());
-
 app.use(
   cors({
     origin: process.env.CLIENT_URL,
@@ -20,14 +14,19 @@ app.use(
   })
 );
 
+app.use(express.json());
+app.use(cookieParser());
+
 /* Routes */
-app.use("/api/auth", authRoutes);
-app.use("/api/gigs", gigRoutes);
-app.use("/api/bids", bidRoutes);
+app.use('/api/auth', require('../routes/auth'));
+app.use('/api/gigs', require('../routes/gigs'));
+app.use('/api/bids', require('../routes/bids'));
+app.use('/api/bids', require('../routes/hiring'));
 
 /* DB */
-mongoose.connect(process.env.MONGODB_URI)
-  .then(() => console.log("MongoDB connected"))
+mongoose
+  .connect(process.env.MONGODB_URI)
+  .then(() => console.log('MongoDB connected'))
   .catch(console.error);
 
-export default app;
+module.exports = app;
