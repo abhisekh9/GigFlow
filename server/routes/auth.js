@@ -20,11 +20,10 @@ router.post('/register', async (req, res) => {
       expiresIn: '7d'
     });
 
-    res.cookie('token', token, {
+    res.cookie("token", token, {
       httpOnly: true,
-      secure: process.env.NODE_ENV === 'production',
-      sameSite: 'strict',
-      maxAge: 7 * 24 * 60 * 60 * 1000
+      secure: true,
+      sameSite: "None",
     });
 
     res.status(201).json({ user: { id: user._id, name: user.name, email: user.email } });
@@ -47,12 +46,12 @@ router.post('/login', async (req, res) => {
       expiresIn: '7d'
     });
 
-    res.cookie('token', token, {
+    res.cookie("token", token, {
       httpOnly: true,
-      secure: process.env.NODE_ENV === 'production',
-      sameSite: 'strict',
-      maxAge: 7 * 24 * 60 * 60 * 1000
+      secure: true,
+      sameSite: "None",
     });
+    
 
     res.json({ user: { id: user._id, name: user.name, email: user.email } });
   } catch (error) {
