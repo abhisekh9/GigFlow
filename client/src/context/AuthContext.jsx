@@ -8,7 +8,7 @@ export const AuthProvider = ({ children }) => {
   const [loading, setLoading] = useState(true);
 
   axios.defaults.withCredentials = true;
-  axios.defaults.baseURL = 'http://localhost:5000';
+  axios.defaults.baseURL = import.meta.env.VITE_API_URL;
 
   const register = async (name, email, password) => {
     const { data } = await axios.post('/api/auth/register', { name, email, password });
